@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grand Jame Masjid Bahria Town Lahore, Nikah Booking & Management System</title>
+  <meta name="description" content="Official Nikah booking, slot reservation, document verification, and registration portal for Grand Jame Masjid Bahria Town Lahore." />
+
+  <!-- Exact Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:opsz,wdth,wght@5..1200,87.5..112.5,300..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Yellowtail&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Titan+One&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body id="top">
+  <!-- ======================================================================
+       5.1 LOAD WIPE OVERLAY
+  ====================================================================== -->
+  <div class="load-wipe" id="loadWipe" aria-hidden="true">
+    <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
+      <path
+        id="wipePath"
+        d="M43 259C296 11.5688 994 -3 922.994 498.259C851.988 999.517 281.229 1004.28 123 767C-35.2287 529.721 179 259 472 259C765 259 792 498.259 659 654C526 809.741 319 755 285 669.001C251 583.001 299 452 496 452C693 452 876.073 639.171 935 937.001"
+        fill="none"
+        stroke="#ef4a23"
+        stroke-width="0"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </div>
+
+  <!-- ======================================================================
+       5.2 FLOATING CURSOR MARQUEE LABEL
+  ====================================================================== -->
+  <div class="cursor-marquee" id="cursorMarquee" data-cursor-marquee-status="not-active" aria-hidden="true">
+    <div class="cursor-marquee-card">
+      <div class="cursor-marquee-track">
+        <span class="cursor-marquee-item" id="cmCopy1">Open details →</span>
+        <span class="cursor-marquee-item" id="cmCopy2">Open details →</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       5.3 FIXED NAVBAR
+  ====================================================================== -->
+  <header class="site-nav">
+    <div class="nav-left">
+      <a href="#top" class="nav-logo" data-lenis-link>Grand Masjid</a>
+      <div class="nav-auth" id="navAuth">
+        <button type="button" class="nav-auth-login" data-auth-open="login">Login</button>
+        <button type="button" class="nav-auth-signup" data-auth-open="signup">Sign Up</button>
+      </div>
+    </div>
+
+    <nav class="nav-center-pill" aria-label="Primary navigation">
+      <a href="#stages" class="nav-link" data-draw-line data-lenis-link>
+        <span>Stages</span>
+        <span class="draw-line-box"></span>
+      </a>
+      <a href="#sanctuary" class="nav-link" data-draw-line data-lenis-link>
+        <span>Sanctuary</span>
+        <span class="draw-line-box"></span>
+      </a>
+      <a href="#portal" class="nav-link" data-draw-line data-portal-tab="track">
+        <span>Track</span>
+        <span class="draw-line-box"></span>
+      </a>
+      <a href="#portal" class="nav-link" data-draw-line data-portal-tab="rules">
+        <span>Rules</span>
+        <span class="draw-line-box"></span>
+      </a>
+      <a href="#portal" class="nav-link" data-draw-line data-portal-tab="admin">
+        <span>Admin</span>
+        <span class="draw-line-box"></span>
+      </a>
+    </nav>
+
+    <a href="#portal" class="nav-cta-pill" data-portal-tab="book">
+      <span class="nav-dot"></span>
+      <span>Book Nikah</span>
+    </a>
+  </header>
+
+  <!-- Mobile Bottom Sticky Dock -->
+  <nav class="mobile-dock" aria-label="Mobile quick portal">
+    <button type="button" data-portal-tab="book" class="is-active">Book</button>
+    <button type="button" data-portal-tab="track">Track</button>
+    <button type="button" data-portal-tab="rules">Rules</button>
+    <button type="button" data-portal-tab="admin">Admin</button>
+  </nav>
+
+  <main>
+    <!-- ====================================================================
+         5.4 SECTION 1: HERO
+    ==================================================================== -->
+    <section class="hero-section" id="hero" data-cursor-cards data-threshold="300">
+      <div class="hero-bg">
+        <img
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Jamia_Masjid.jpg?width=1800"
+          alt="Grand Jamia Mosque Bahria Town Lahore exterior"
+          data-slot-name="Grand Jamia Mosque Hero"
+        />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <!-- Cursor Card (8 real Bahria Town Mosque photos) -->
+      <div class="hero-cursor-card" id="heroCursorCard">
+        <div class="hero-cursor-media" id="heroCursorMedia">
+          <div class="hero-cursor-slide on"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Jamia_Mosque_Bahria_Town_Lahore.jpg?width=900" alt="Grand Jamia Mosque courtyard" data-slot-name="Mosque Courtyard" /></div>
+          <div class="hero-cursor-slide"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bahria_Grand_Masjid.jpg?width=900" alt="Bahria Grand Masjid dome" data-slot-name="Central Dome" /></div>
+          <div class="hero-cursor-slide"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fountains,_Grand_Jamia_Mosque.jpg?width=900" alt="Grand Jamia Mosque fountains" data-slot-name="Fountain Plaza" /></div>
+          <div class="hero-cursor-slide"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bahria_Town_Mosque_(Outside).jpg?width=900" alt="Bahria Town Mosque outside" data-slot-name="Outer Archways" /></div>
+          <div class="hero-cursor-slide"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Jamia_Mosque_in_Lahore.jpg?width=900" alt="Grand Jamia Mosque in Lahore" data-slot-name="Minarets" /></div>
+          <div class="hero-cursor-slide"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Jamia_Mosque,_Lahore_2.jpg?width=900" alt="Grand Jamia Mosque facade" data-slot-name="Brick Facade" /></div>
+          <div class="hero-cursor-slide"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Grand_Mosque_Lhr.jpg?width=900" alt="The Grand Mosque Lahore" data-slot-name="Evening View" /></div>
+          <div class="hero-cursor-slide"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bahria_Town_Mosque.jpg?width=900" alt="Bahria Town Mosque dusk" data-slot-name="Dusk Courtyard" /></div>
+        </div>
+      </div>
+
+      <!-- Center Content -->
+      <div class="hero-content">
+        <h1 class="type-hero" data-text-reveal="chars" data-font-weight-hover data-rest="700" data-near="200" data-radius="400">
+          SACRED VOWS<br />
+          MADE <span class="alt-word" data-font-weight-hover data-rest="300" data-near="800" data-radius="400">OFFICIAL</span>
+        </h1>
+
+        <a href="#portal" class="hero-cta-link" data-portal-tab="book">
+          <span class="hero-cta-text" data-draw-line="always">
+            Book your Nikah slot
+            <span class="draw-line-box"></span>
+          </span>
+          <span class="hero-arrow-box" aria-hidden="true">
+            <span class="hero-arrow-track">
+              <span class="hero-arrow-copy"><svg viewBox="0 0 14 13"><path d="M12.94 5.7 9.95 8 6.9 10.37l.84 1.86V0h-2.55v12.23l.85-1.86L3 8 0 5.7V9.05l6.47 4.95 6.47-4.95z"/></svg></span>
+              <span class="hero-arrow-copy"><svg viewBox="0 0 14 13"><path d="M12.94 5.7 9.95 8 6.9 10.37l.84 1.86V0h-2.55v12.23l.85-1.86L3 8 0 5.7V9.05l6.47 4.95 6.47-4.95z"/></svg></span>
+            </span>
+          </span>
+        </a>
+      </div>
+
+      <!-- Bottom Geometric Marquee -->
+      <div class="hero-marquee" id="heroMarquee" aria-hidden="true">
+        <div class="marquee-scroll-wrap" id="marqueeWrap">
+          <div class="marquee-collection" id="marqueeCollection">
+            <!-- 8 Islamic geometric architectural motifs -->
+            <div class="marquee-item"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><rect x="22" y="22" width="56" height="56"/><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/></svg></div>
+            <div class="marquee-item"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M20 82V48C20 26 50 14 50 14C50 14 80 26 80 48V82H20Z"/><line x1="50" y1="14" x2="50" y2="82"/></svg></div>
+            <div class="marquee-item"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M64 20A32 32 0 1 0 78 68A24 24 0 1 1 64 20Z"/><line x1="72" y1="28" x2="84" y2="28"/><line x1="78" y1="22" x2="78" y2="34"/></svg></div>
+            <div class="marquee-item"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5"><polygon points="50,12 68,36 50,60 32,36"/><polygon points="50,40 68,64 50,88 32,64"/><polygon points="22,50 40,32 58,50 40,68"/><polygon points="42,50 60,32 78,50 60,68"/></svg></div>
+            <div class="marquee-item"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M26 84V34L34 18L42 34V84"/><path d="M58 84V34L66 18L74 34V84"/><line x1="16" y1="84" x2="84" y2="84"/></svg></div>
+            <div class="marquee-item"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5"><circle cx="50" cy="50" r="32"/><circle cx="50" cy="50" r="14"/><line x1="50" y1="10" x2="50" y2="90"/><line x1="10" y1="50" x2="90" y2="50"/></svg></div>
+            <div class="marquee-item"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><polygon points="50,10 60,40 90,50 60,60 50,90 40,60 10,50 40,40"/></svg></div>
+            <div class="marquee-item"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><polygon points="32,16 68,16 84,32 84,68 68,84 32,84 16,68 16,32"/><line x1="32" y1="32" x2="68" y2="68"/><line x1="68" y1="32" x2="32" y2="68"/></svg></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5.5 SECTION 2: PINNED 3D CARD STACK (#stages)
+    ==================================================================== -->
+    <section class="stages-section" id="stages" data-featured-stack>
+      <div class="stages-pin" id="stagesPin">
+        <div class="stages-left" data-scroll-reveal-group>
+          <p class="eyebrow-s" data-scroll-reveal="lines">
+            Reserve your date, verify your payment, and receive your certificate in one digital record.
+          </p>
+          <h2 class="type-section" data-scroll-reveal="chars" data-font-weight-hover data-rest="700" data-near="200" data-radius="400">
+            NIKAH<br />
+            <span class="alt-word" data-font-weight-hover data-rest="300" data-near="800" data-radius="400">STAGES</span>
+          </h2>
+        </div>
+
+        <div class="stages-right">
+          <div class="stack-root" id="stackRoot">
+            <div class="stack-slide">
+              <div class="stack-card" style="background: var(--tomato);" data-cursor-marquee-text="Open details →" data-stage-modal="0">
+                <div class="stack-card-media">
+                  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Jamia_Mosque_Bahria_Town_Lahore.jpg?width=1200" alt="Main Nikah Hall" data-slot-name="Main Nikah Hall" loading="lazy" />
+                </div>
+                <div class="stack-card-grad"></div>
+                <div class="stack-card-title">MAIN NIKAH HALL</div>
+              </div>
+            </div>
+
+            <div class="stack-slide">
+              <div class="stack-card" style="background: var(--sky);" data-cursor-marquee-text="Open details →" data-stage-modal="1">
+                <div class="stack-card-media">
+                  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bahria_Grand_Masjid.jpg?width=1200" alt="15-Day Slot Lock" data-slot-name="15-Day Slot Lock" loading="lazy" />
+                </div>
+                <div class="stack-card-grad"></div>
+                <div class="stack-card-title">15-DAY SLOT LOCK</div>
+              </div>
+            </div>
+
+            <div class="stack-slide">
+              <div class="stack-card" style="background: var(--butter);" data-cursor-marquee-text="Open details →" data-stage-modal="2">
+                <div class="stack-card-media">
+                  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fountains,_Grand_Jamia_Mosque.jpg?width=1200" alt="Rs 1,000 QR Pass" data-slot-name="Rs 1,000 QR Pass" loading="lazy" />
+                </div>
+                <div class="stack-card-grad"></div>
+                <div class="stack-card-title">RS 1,000 QR PASS</div>
+              </div>
+            </div>
+
+            <div class="stack-slide">
+              <div class="stack-card" style="background: var(--sage);" data-cursor-marquee-text="Open details →" data-stage-modal="3">
+                <div class="stack-card-media">
+                  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Jamia_Mosque_in_Lahore.jpg?width=1200" alt="Eight CNIC Files" data-slot-name="Eight CNIC Files" loading="lazy" />
+                </div>
+                <div class="stack-card-grad"></div>
+                <div class="stack-card-title">EIGHT CNIC FILES</div>
+              </div>
+            </div>
+
+            <div class="stack-slide">
+              <div class="stack-card" style="background: var(--pink);" data-cursor-marquee-text="Open details →" data-stage-modal="4">
+                <div class="stack-card-media">
+                  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bahria_Town_Mosque_(Outside).jpg?width=1200" alt="Official Certificate" data-slot-name="Official Certificate" loading="lazy" />
+                </div>
+                <div class="stack-card-grad"></div>
+                <div class="stack-card-title">OFFICIAL CERTIFICATE</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Spinning Circular Badge -->
+          <div class="stages-badge" id="stagesBadge" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="98" fill="#ef4a23" />
+              <defs>
+                <path id="badgeCirclePath" d="M 100, 100 m -70, 0 a 70,70 0 1,1 140,0 a 70,70 0 1,1 -140,0" />
+              </defs>
+              <text fill="#faf3e4" font-family="Archivo, sans-serif" font-size="22" font-weight="800" style="font-variation-settings:'wght' 800, 'wdth' 80;">
+                <textPath href="#badgeCirclePath" textLength="436" lengthAdjust="spacing">APPLY · PAY · UPLOAD · ATTEND ·</textPath>
+              </text>
+              <circle cx="100" cy="100" r="17" fill="none" stroke="#faf3e4" stroke-width="5" />
+              <g stroke="#faf3e4" stroke-width="5" stroke-linecap="round">
+                <line x1="100" y1="68" x2="100" y2="76" />
+                <line x1="100" y1="124" x2="100" y2="132" />
+                <line x1="68" y1="100" x2="76" y2="100" />
+                <line x1="124" y1="100" x2="132" y2="100" />
+                <line x1="77" y1="77" x2="83" y2="83" />
+                <line x1="117" y1="117" x2="123" y2="123" />
+                <line x1="123" y1="77" x2="117" y2="83" />
+                <line x1="83" y1="117" x2="77" y2="123" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5.6 SECTION 3: TALL STICKY DARK SANCTUARY (#sanctuary)
+    ==================================================================== -->
+    <section class="sanctuary-section" id="sanctuary" data-page-theme="dark">
+      <div class="sanctuary-sticky">
+        <div class="sanctuary-title-wrap" data-scroll-reveal-group>
+          <div class="sanctuary-stamp" data-momentum-target aria-hidden="true">
+            <svg viewBox="0 0 220 130">
+              <ellipse cx="110" cy="65" rx="102" ry="56" fill="#faf3e4" stroke="#ef4a23" stroke-width="10" />
+              <text x="110" y="80" text-anchor="middle" fill="#ef4a23" font-family="Yellowtail, cursive" font-size="54" transform="rotate(-8 110 65)">Lahore</text>
+            </svg>
+          </div>
+
+          <p class="eyebrow-m" data-scroll-reveal="lines">Sanctity and etiquette inside the mosque</p>
+          <h2 class="type-team" data-scroll-reveal="chars" data-font-weight-hover data-rest="700" data-near="200" data-radius="400">
+            <span class="alt-word" data-font-weight-hover data-rest="300" data-near="800" data-radius="400">RESPECT</span>
+            THE
+            <span class="alt-word" data-font-weight-hover data-rest="300" data-near="800" data-radius="400">SANCTUARY</span>
+          </h2>
+          <p class="editorial-p" data-scroll-reveal="element">
+            Parents submit the application together. Families wear modest dress, keep prayer halls clean, observe separate seating, and bring original CNICs.
+          </p>
+        </div>
+      </div>
+
+      <!-- 12 Parallax Mosque Photos (6 left, 6 right) -->
+      <div class="sanctuary-photos" id="sanctuaryPhotos">
+        <!-- Left 1 -->
+        <div class="sanctuary-photo is-odd" data-side="left" data-speed="1" data-momentum-target style="left:2.5vw; top:3%; width:14rem; transform:rotate(-4deg);">
+          <div class="sanctuary-photo-frame"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Jamia_Mosque_Bahria_Town_Lahore.jpg?width=900" alt="Grand Jamia Mosque" data-slot-name="15 Days Rule" loading="lazy" /></div>
+          <span class="sticker-name" style="--sticker-rot:-7deg;">15 Days</span>
+        </div>
+        <!-- Left 2 -->
+        <div class="sanctuary-photo is-even" data-side="left" data-speed="0.6" data-momentum-target style="left:21vw; top:19%; width:11rem; transform:rotate(3deg);">
+          <div class="sanctuary-photo-frame"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bahria_Grand_Masjid.jpg?width=900" alt="Main Courtyard" data-slot-name="Main Courtyard" loading="lazy" /></div>
+          <span class="caption-tag">MAIN COURTYARD</span>
+        </div>
+        <!-- Left 3 -->
+        <div class="sanctuary-photo is-odd" data-side="left" data-speed="1.3" data-momentum-target style="left:3vw; top:33%; width:13rem; transform:rotate(5deg);">
+          <div class="sanctuary-photo-frame"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fountains,_Grand_Jamia_Mosque.jpg?width=900" alt="Booking Fee" data-slot-name="Rs 1000 Fee" loading="lazy" /></div>
+          <span class="sticker-name" style="--sticker-rot:4deg;">Rs 1000</span>
+        </div>
+        <!-- Left 4 -->
+        <div class="sanctuary-photo is-even" data-side="left" data-speed="0.8" data-momentum-target style="left:23vw; top:49%; width:13.5rem; transform:rotate(-3deg);">
+          <div class="sanctuary-photo-frame"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bahria_Town_Mosque_(Outside).jpg?width=900" alt="8 CNICs" data-slot-name="8 CNICs" loading="lazy" /></div>
+          <span class="sticker-name" style="--sticker-rot:-5deg;">8 CNICs</span>
+        </div>
+        <!-- Left 5 -->
+        <div class="sanctuary-photo is-odd" data-side="left" data-speed="1.15" data-momentum-target style="left:2vw; top:64%; width:11.5rem; transform:rotate(-6deg);">
+          <div class="sanctuary-photo-frame"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Jamia_Mosque_in_Lahore.jpg?width=900" alt="Separate Halls" data-slot-name="Separate Halls" loading="lazy" /></div>
+          <span class="caption-tag">SEPARATE HALLS</span>
+        </div>
+        <!-- Left 6 -->
+        <div class="sanctuary-photo is-even" data-side="left" data-speed="0.7" data-momentum-target style="left:20vw; top:79%; width:14rem; transform:rotate(4deg);">
+          <div class="sanctuary-photo-frame"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Jamia_Mosque,_Lahore_2.jpg?width=900" alt="30 Minute Slots" data-slot-name="30 Mins" loading="lazy" /></div>
+          <span class="sticker-name" style="--sticker-rot:6deg;">30 Mins</span>
+        </div>
+
+        <!-- Right 1 -->
+        <div class="sanctuary-photo is-odd" data-side="right" data-speed="0.75" data-momentum-target style="right:3vw; top:2%; width:13.5rem; transform:rotate(4deg);">
+          <div class="sanctuary-photo-frame"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Jamia_Mosque,_Lahore.jpg?width=900" alt="No Food Inside" data-slot-name="No Food" loading="lazy" /></div>
+          <span class="sticker-name" style="--sticker-rot:5deg;">No Food</span>
+        </div>
+        <!-- Right 2 -->
+        <div class="sanctuary-photo is-even" data-side="right" data-speed="1.25" data-momentum-target style="right:22vw; top:17%; width:11rem; transform:rotate(-5deg);">
+          <div class="sanctuary-photo-frame"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jamia_Mosque_Bahria_Town.JPG?width=900" alt="Fountain Plaza" data-slot-name="Fountain Plaza" loading="lazy" /></div>
+          <span class="caption-tag">FOUNTAIN PLAZA</span>
+        </div>
+        <!-- Right 3 -->
+        <div class="sanctuary-photo is-odd" data-side="right" data-speed="0.9" data-momentum-target style="right:2.5vw; top:32%; width:14rem; transform:rotate(-3deg);">
+          <div class="sanctuary-photo-frame"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Grand_Mosque_Lhr.jpg?width=900" alt="QR Gate Pass" data-slot-name="QR Pass" loading="lazy" /></div>
+          <span class="sticker-name" style="--sticker-rot:-6deg;">QR Pass</span>
+        </div>
+        <!-- Right 4 -->
+        <div class="sanctuary-photo is-even" data-side="right" data-speed="1.4" data-momentum-target style="right:23vw; top:48%; width:13rem; transform:rotate(5deg);">
+          <div class="sanctuary-photo-frame"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bahria_Town_Mosque.jpg?width=900" alt="Modest Dress" data-slot-name="Modest Dress" loading="lazy" /></div>
+          <span class="sticker-name" style="--sticker-rot:4deg;">Modest</span>
+        </div>
+        <!-- Right 5 -->
+        <div class="sanctuary-photo is-odd" data-side="right" data-speed="0.65" data-momentum-target style="right:3vw; top:63%; width:11.5rem; transform:rotate(6deg);">
+          <div class="sanctuary-photo-frame"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Mosque_Bahria_Town_,_Pakistan.jpg?width=900" alt="Khateeb Office" data-slot-name="Khateeb Office" loading="lazy" /></div>
+          <span class="caption-tag">KHATEEB OFFICE</span>
+        </div>
+        <!-- Right 6 -->
+        <div class="sanctuary-photo is-even" data-side="right" data-speed="1.05" data-momentum-target style="right:20vw; top:78%; width:14rem; transform:rotate(-4deg);">
+          <div class="sanctuary-photo-frame"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Jamia_Masjid_Bahria_Town_Lahore_Pakistan.jpg?width=900" alt="Family Consent" data-slot-name="Wali OK" loading="lazy" /></div>
+          <span class="sticker-name" style="--sticker-rot:-4deg;">Wali OK</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5.7 SECTION 4: COMPLETE INTERACTIVE NIKAH PORTAL (#portal)
+    ==================================================================== -->
+    <section class="portal-section" id="portal">
+      <div class="portal-container">
+        <div class="portal-header">
+          <div>
+            <p class="eyebrow-s" style="color: var(--tomato); margin-bottom: 0.4rem;">Grand Jame Masjid Bahria Town Lahore</p>
+            <h2 class="portal-heading">NIKAH <span class="alt-word">PORTAL</span></h2>
+          </div>
+          <p class="editorial-p" style="max-width: 28rem;">
+            Submit a Nikah application, track approval and payment status, review official mosque rules, or open the six-role administration desk.
+          </p>
+        </div>
+
+        <!-- Sticky 4-Tab Bar -->
+        <div class="portal-tabs" role="tablist">
+          <button type="button" class="portal-tab-btn active" data-tab-btn="book" role="tab">
+            <span>Book Nikah</span>
+          </button>
+          <button type="button" class="portal-tab-btn" data-tab-btn="track" role="tab">
+            <span>Track Application</span>
+            <span class="tab-badge" id="badgeAppsCount">5</span>
+          </button>
+          <button type="button" class="portal-tab-btn" data-tab-btn="rules" role="tab">
+            <span>Rules &amp; FAQs</span>
+          </button>
+          <button type="button" class="portal-tab-btn" data-tab-btn="admin" role="tab">
+            <span>Admin Dashboard</span>
+            <span class="tab-badge" id="badgePendingCount">1</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: BOOK NIKAH -->
+        <div class="portal-panel active" id="panel-book"></div>
+
+        <!-- TAB 2: TRACK APPLICATION -->
+        <div class="portal-panel" id="panel-track"></div>
+
+        <!-- TAB 3: RULES & FAQS -->
+        <div class="portal-panel" id="panel-rules"></div>
+
+        <!-- TAB 4: ADMIN DASHBOARD -->
+        <div class="portal-panel" id="panel-admin"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER
+  ====================================================================== -->
+  <footer class="site-footer">
+    <img
+      class="footer-photo"
+      src="https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Jamia_Masjid.jpg?width=1800"
+      alt="Grand Jamia Mosque Bahria Town Lahore"
+      loading="lazy"
+    />
+    <div class="footer-veil" aria-hidden="true"></div>
+    <div class="footer-wordmark" aria-hidden="true">BAHRIA</div>
+
+    <div class="footer-content">
+      <div class="footer-column footer-brand">
+        <div class="footer-lockup">
+          <span class="footer-dome" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <path d="M7 26V20C7 13.9 11.1 9.4 18 6C24.9 9.4 29 13.9 29 20V26H7Z" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M18 6V3M15.5 6.5H20.5M5 26H31M10 30H26" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>Grand Jamia</span>
+        </div>
+
+        <p class="footer-subheading">Official Nikah Desk for Bahria Town Lahore</p>
+        <p class="footer-description">
+          Submit your Nikah application, reserve a 30-minute ceremony slot, verify the Rs. 1,000 fee, and download your QR pass and registration certificate from one record.
+        </p>
+
+        <a href="#portal" class="footer-cta" data-footer-action="tab" data-footer-tab="book" data-draw-line>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M7 3V7M17 3V7M3 10H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>Book Nikah Slot</span>
+        </a>
+
+        <div class="footer-meta">
+          <span>© 2026 Grand Jame Masjid, Bahria Town Lahore.</span>
+          <span>Managed by Mosque Administration · Sector E, Lahore</span>
+        </div>
+
+        <div class="footer-status-pills" aria-label="Nikah booking status">
+          <span class="footer-status-pill"><span class="footer-live-dot"></span><span id="footerOpenSlots">30-min slots open</span></span>
+          <span class="footer-status-pill">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 3V7M17 3V7M3 10H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            15-day advance rule
+          </span>
+          <span class="footer-status-pill">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6H20V18H4V6Z" stroke="currentColor" stroke-width="1.8"/><path d="M7 9H17M7 12H13M16 14.5H17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            Rs. 1,000 official fee
+          </span>
+        </div>
+      </div>
+
+      <nav class="footer-column footer-links" aria-label="Portal links">
+        <h3>Portal</h3>
+        <a href="#top" data-footer-action="top" data-draw-line>Home</a>
+        <a href="#portal" data-footer-action="tab" data-footer-tab="rules" data-draw-line>Mosque Rules</a>
+        <a href="#portal" data-footer-action="tab" data-footer-tab="book" data-draw-line>Book Nikah</a>
+        <a href="#portal" data-footer-action="tab" data-footer-tab="track" data-draw-line>Track Application</a>
+        <a href="#portal" data-footer-action="tab" data-footer-tab="admin" data-draw-line>Admin Dashboard</a>
+      </nav>
+
+      <nav class="footer-column footer-links" aria-label="Nikah requirements">
+        <h3>Requirements</h3>
+        <a href="#portal" data-footer-action="tab" data-footer-tab="rules" data-draw-line>8 CNIC Checklist</a>
+        <a href="#portal" data-footer-action="tab" data-footer-tab="track" data-draw-line>Fee &amp; Payment Proof</a>
+        <a href="#portal" data-footer-action="tab" data-footer-tab="track" data-draw-line>QR Gate Pass</a>
+        <a href="#portal" data-footer-action="tab" data-footer-tab="track" data-draw-line>Certificate Download</a>
+        <button type="button" class="footer-account-link" data-auth-open="login" data-draw-line>Account Login</button>
+      </nav>
+
+      <div class="footer-column footer-office">
+        <h3>Mosque Office</h3>
+        <p>Sector E, Bahria Town</p>
+        <p>Hours: 9:00 AM to 5:00 PM</p>
+        <p>Khateeb &amp; Registrar</p>
+        <button type="button" class="footer-office-link" data-footer-action="assistant" data-draw-line>Ask Mosque Assistant</button>
+        <a href="https://wa.me/924235341800" target="_blank" rel="noopener" class="footer-office-link" data-footer-action="whatsapp" data-draw-line>WhatsApp Support Desk</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       MODALS, TOAST & GROUNDED MOSQUE CHATBOT
+  ====================================================================== -->
+  <div class="k-modal-backdrop" id="modalBackdrop">
+    <div class="k-modal" id="modalContent"></div>
+  </div>
+
+  <div class="k-toast" id="toastBox" role="status" aria-live="polite"></div>
+
+  <div class="auth-overlay" id="authOverlay" aria-hidden="true">
+    <div class="auth-marquee" aria-hidden="true">
+      <div class="auth-marquee-track" id="authMarqueeTrack"></div>
+    </div>
+    <button type="button" class="auth-back" id="authBack">&larr; Back to Website</button>
+    <div class="auth-card" id="authCard" data-auth-mode="login">
+      <div class="auth-brand-panel">
+        <span class="auth-brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <path d="M7 26V20C7 13.9 11.1 9.4 18 6C24.9 9.4 29 13.9 29 20V26H7Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M18 6V3M15.5 6.5H20.5M5 26H31M10 30H26" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <h2>Bahria Nikah Portal</h2>
+        <p>Manage your Grand Jame Masjid Bahria Town Lahore Nikah application, slot schedule, fee verification, and official certificate in one account.</p>
+        <div class="auth-feature-list">
+          <div><span>&#9733;</span> Reserve 30-minute slots at least 15 days ahead</div>
+          <div><span>&#9733;</span> Upload Rs. 1,000 fee proof and 8 CNIC copies</div>
+          <div><span>&#9733;</span> Download your verified QR pass and certificate</div>
+        </div>
+      </div>
+
+      <div class="auth-form-side">
+        <form class="auth-form active" id="loginForm" novalidate>
+          <h3>Sign in to Bahria Portal</h3>
+          <p class="auth-subtitle">Access your application status, receipt, and documents.</p>
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" placeholder="applicant@example.com" autocomplete="email" />
+          <label for="loginPassword">Password</label>
+          <div class="auth-password">
+            <input type="password" id="loginPassword" placeholder="Enter password" autocomplete="current-password" />
+            <button type="button" data-password-toggle="loginPassword" aria-label="Show password">Show</button>
+          </div>
+          <div class="auth-row">
+            <label class="auth-check"><input type="checkbox" id="loginRemember" /> Remember me</label>
+            <button type="button" class="auth-link" id="forgotPassword">Forgot password?</button>
+          </div>
+          <p class="auth-message" id="loginMessage" aria-live="polite"></p>
+          <button type="submit" class="auth-submit">Sign in</button>
+          <p class="auth-switch">Need an account? <button type="button" data-auth-mode-switch="signup">Create account</button></p>
+        </form>
+
+        <form class="auth-form" id="signupForm" novalidate>
+          <h3>Create your Bahria account</h3>
+          <p class="auth-subtitle">Register once to submit and track your Nikah ceremony.</p>
+          <label for="signupName">Full Name (as on CNIC)</label>
+          <input type="text" id="signupName" placeholder="Full name" autocomplete="name" />
+          <label for="signupEmail">Email Address</label>
+          <input type="email" id="signupEmail" placeholder="applicant@example.com" autocomplete="email" />
+          <div class="auth-grid">
+            <div>
+              <label for="signupMobile">Mobile Number</label>
+              <input type="tel" id="signupMobile" placeholder="03XX-XXXXXXX" autocomplete="tel" />
+            </div>
+            <div>
+              <label for="signupCnic">CNIC Number</label>
+              <input type="text" id="signupCnic" placeholder="35202-XXXXXXX-X" autocomplete="off" />
+            </div>
+          </div>
+          <label for="signupPassword">Password</label>
+          <div class="auth-password">
+            <input type="password" id="signupPassword" placeholder="Minimum 8 characters" autocomplete="new-password" />
+            <button type="button" data-password-toggle="signupPassword" aria-label="Show password">Show</button>
+          </div>
+          <p class="auth-message" id="signupMessage" aria-live="polite"></p>
+          <button type="submit" class="auth-submit">Create account</button>
+          <p class="auth-switch">Already registered? <button type="button" data-auth-mode-switch="login">Sign in</button></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="chat-fab" id="chatFab" aria-label="Open Mosque Desk Assistant">
+    <span>Mosque Desk</span>
+  </button>
+
+  <div class="chat-drawer" id="chatDrawer" aria-label="Mosque Assistant Chat">
+    <div style="background:var(--ink); color:var(--cream); padding:0.85rem 1rem; display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <div style="font-variation-settings:'wght' 700, 'wdth' 72; text-transform:uppercase; font-size:0.95rem;">Mosque Desk Assistant</div>
+        <div style="font-size:0.74rem; opacity:0.78;">Grounded in official mosque instructions</div>
+      </div>
+      <button type="button" id="chatClose" style="color:var(--cream); font-size:1.25rem; padding:0.2rem 0.5rem;">&times;</button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div style="padding:0.5rem 0.75rem; border-top:1.5px solid rgba(20,17,16,0.15); display:flex; gap:0.35rem; flex-wrap:wrap; background:var(--white);">
+      <button type="button" class="k-pill" data-chat-chip="Fees kitni hai?">Fees kitni hai?</button>
+      <button type="button" class="k-pill" data-chat-chip="8 CNICs list">8 CNICs list</button>
+      <button type="button" class="k-pill" data-chat-chip="Photography rules">Photo rules</button>
+    </div>
+    <form id="chatForm" style="display:flex; border-top:2px solid var(--ink);">
+      <input type="text" id="chatInput" placeholder="Ask in English or Roman Urdu..." style="flex:1; padding:0.65rem 0.8rem; border:none; background:var(--white); font-size:0.88rem; outline:none;" />
+      <button type="submit" style="background:var(--tomato); color:var(--white); padding:0 1rem; font-variation-settings:'wght' 700, 'wdth' 72; text-transform:uppercase; font-size:0.85rem;">Send</button>
+    </form>
+  </div>
+
+  <!-- ======================================================================
+       EXACT LIBRARIES IN EXACT ORDER
+  ====================================================================== -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/InertiaPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.17/dist/lenis.min.js"></script>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
