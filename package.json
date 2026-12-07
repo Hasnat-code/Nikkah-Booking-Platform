@@ -1,0 +1,23 @@
+{
+  "name": "bahria-nikah-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Grand Jame Masjid Bahria Town Lahore Nikah Booking and Management System",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n BACKEND,FRONTEND -c yellow,cyan \"npm run dev --workspace=backend\" \"npm run dev --workspace=frontend\"",
+    "build": "npm run build --workspace=backend && npm run build --workspace=frontend",
+    "test": "npm test --workspace=backend",
+    "lint": "npm run typecheck --workspace=backend && npm run typecheck --workspace=frontend",
+    "seed": "npm run seed --workspace=backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "allowScripts": {
+    "esbuild": true
+  }
+}

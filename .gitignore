@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+build/
+**/dist/
+**/build/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+**/.env
+**/.env.local
+
+# Coverage and test artifacts
+coverage/
+**/coverage/
+
+# Private uploaded files (CNICs, payment proofs, receipts, certificates)
+backend/storage/private/*
+!backend/storage/private/.gitkeep
+server/storage/private/*
+!server/storage/private/.gitkeep
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+*.log

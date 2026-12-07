@@ -1,0 +1,38 @@
+/* ========================================================================
+   1. DESIGN TOKENS & FLUID SCALING (KOLIBRIE STUDIO SYSTEM)
+======================================================================== */
+:root {
+  --cream: #faf3e4;
+  --ink: #141110;
+  --tomato: #ef4a23;
+  --butter: #ffd46e;
+  --sky: #8fc6e8;
+  --pink: #f6a9c2;
+  --sage: #b9c48a;
+  --white: #ffffff;
+  --night: #141110;
+  --page: var(--cream);
+  --border-ink: 2px solid var(--ink);
+}
+
+html[data-theme="dark"] {
+  --page: var(--night);
+}
+
+html {
+  font-size: clamp(12px, calc(100vw / 90), 20px);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (max-width: 991px) {
+  html {
+    font-size: calc(100vw / 60);
+  }
+}
+
+@media (max-width: 600px) {
+  html {
+    font-size: calc(100vw / 24.375);
+  }
+}
